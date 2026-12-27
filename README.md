@@ -12,7 +12,7 @@ How did COVID-19 cases grow in Poland, where I live, and Iran, where I come from
 [Johns Hopkins University CSSE](https://github.com/CSSEGISandData/COVID-19) (CC BY 4.0), 22 January 2020 to 9 March 2023. I kept only four countries.
 
 ## 3. Tools
-R, dplyr, tidyr, ggplot2
+Python, pandas, Matplotlib
 
 ## 4. What I did
 - Changed the table from one column per day to one row per day.
@@ -34,7 +34,7 @@ R, dplyr, tidyr, ggplot2
 ![Deaths](images/deaths.png)
 
 ## 6. What was tricky in this project
-- The data has more than 1,100 columns, one for every day. `pivot_longer` turns it into a table that ggplot can use.
+- The data has more than 1,100 columns, one for every day. `melt` turns it into a table with one row per day.
 - Fewer cases are reported at weekends, so the daily line jumps up and down. A 7-day average makes it readable.
 
 ## 7. Limits
@@ -42,6 +42,10 @@ R, dplyr, tidyr, ggplot2
 - The populations are different, so the total numbers cannot be compared directly.
 
 ## 8. How to run it
-Open `covid_poland_iran.ipynb` in Jupyter with the R kernel, or in Kaggle or Google Colab (choose the R runtime), and run all cells. It needs the packages ggplot2, dplyr, readr and tidyr.
+```
+pip install -r requirements.txt
+jupyter notebook covid_poland_iran.ipynb
+```
+Then choose Run All. It also works in Google Colab.
 
 Credit: project idea from [DataCamp](https://www.datacamp.com/blog/data-analytics-projects-all-levels).
